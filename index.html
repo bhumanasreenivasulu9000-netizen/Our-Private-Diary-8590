@@ -1,1 +1,117 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Private Diary ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#24152d,#542c49,#211b35);
+ color:white;min-height:100vh
+}
+.container{max-width:600px;margin:auto}
+header{text-align:center;padding:25px 5px}
+h1{color:#ffb6d5;font-size:32px}
+.subtitle{color:#eac8da}
+.card{
+ background:#ffffff13;
+ border:1px solid #ffffff30;
+ border-radius:18px;padding:20px;margin:18px 0
+}
+input,textarea{
+ width:100%;padding:14px;margin:9px 0;
+ border:1px solid #ffffff40;border-radius:10px;
+ background:#ffffff15;color:white;font-size:16px
+}
+input::placeholder,textarea::placeholder{color:#ddcbd8}
+textarea{height:160px;resize:vertical}
+button{
+ background:#e879ae;color:white;border:0;
+ border-radius:10px;padding:13px 20px;
+ font-size:16px;cursor:pointer;margin:5px
+}
+.entry{
+ background:#ffffff12;padding:15px;
+ border-radius:12px;margin:12px 0;
+ border-left:3px solid #ff9fc9
+}
+.entry h3{color:#ffb6d5}
+.small{font-size:13px;color:#d9b9cc}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <h1>❤️ Our Private Diary ❤️</h1>
+ <p class="subtitle">Two Hearts • One Beautiful Story</p>
+ <p>Every memory is special 💕</p>
+</header>
+
+<div class="card">
+ <h2>✍️ Write Your Heart</h2>
+ <input id="person" placeholder="Your name">
+ <input type="date" id="date">
+ <textarea id="story" placeholder="Write your feelings and memories here..."></textarea>
+ <button onclick="saveEntry()">Save Memory ❤️</button>
+</div>
+
+<div class="card">
+ <h2>📖 Our Memories</h2>
+ <div id="entries"></div>
+</div>
+</div>
+
+<script>
+const dateInput=document.getElementById('date');
+dateInput.value=new Date().toISOString().slice(0,10);
+
+function getEntries(){
+ return JSON.parse(localStorage.getItem('ourDiary')||'[]');
+}
+
+function saveEntry(){
+ const person=document.getElementById('person').value.trim();
+ const date=dateInput.value;
+ const story=document.getElementById('story').value.trim();
+
+ if(!person||!date||!story){
+  alert('Please fill all details ❤️');
+  return;
+ }
+
+ const entries=getEntries();
+ entries.unshift({person,date,story});
+ localStorage.setItem('ourDiary',JSON.stringify(entries));
+
+ document.getElementById('story').value='';
+ showEntries();
+ alert('Your memory is saved ❤️');
+}
+
+function showEntries(){
+ const box=document.getElementById('entries');
+ box.innerHTML='';
+ getEntries().forEach(e=>{
+  const item=document.createElement('div');
+  item.className='entry';
+  const title=document.createElement('h3');
+  title.textContent='❤️ '+e.person;
+  const date=document.createElement('p');
+  date.className='small';
+  date.textContent=e.date;
+  const story=document.createElement('p');
+  story.style.whiteSpace='pre-wrap';
+  story.textContent=e.story;
+  item.append(title,date,story);
+  box.appendChild(item);
+ });
+}
+showEntries();
+</script>
+</body>
+</html>
+
